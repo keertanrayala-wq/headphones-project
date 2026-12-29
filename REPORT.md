@@ -8,7 +8,12 @@ Expected responses and policy IDs were recorded before any completed baseline ru
 
 ## Baseline investigation
 
-The required Gemini baseline could not be completed. Google AI Studio reports an age restriction, and Google's Gemini API terms require API users to be at least 18. The attempted run saved only the header in `results/baseline.csv`; it contains no replies. No baseline failure has been counted or repeated, and no changed-detail variants have been run. The headphone scenario illustrates a conditional-policy error, but it is excluded from the tests and has not been measured in this run.
+The baseline completed on `gemini-3.5-flash-lite`. Two different failures were selected:
+
+- **Q05, missing facts:** the reply opens with an unconditional “Yes” although the discount percentage, delivery date, item condition, and packaging status are unknown. P3 makes the return outcome depend on the discount, and P2 supplies the general return conditions.
+- **Q07, conflicting policies:** the reply says delivery is free at Rs 799 or more, relying on P8 while ignoring P7's Rs 999 threshold. At Rs 850, the supplied policies disagree.
+
+The required three additional repetitions for each selected question have not yet been run. The one-detail changed questions and their predictions have not yet been committed or run. The headphone scenario is not included in the tests.
 
 ## Fix
 
