@@ -2,6 +2,8 @@
 
 This project checks whether a policy-answering chatbot stays accurate when a rule has conditions, the customer leaves out a key fact, or two policy statements disagree. It compares a simple baseline prompt with an evidence-aware answer prompt using Kettle & Co.'s fictional shop policies.
 
+**Demo:** [Watch the two-minute narrated demo](demo.mp4). It shows the saved Q07 baseline failure, the evidence-aware fix, repeat evidence, and final scores. Narration is synthesized.
+
 ## What the fix does
 
 The answer function in [`main.py`](main.py) asks the model to:
@@ -61,7 +63,4 @@ Before scoring, fill only `baseline_label` and `solution_label` in `results/unse
 | [`results/`](results/) | Saved baseline, repeat, changed-detail, and partial original comparison replies |
 | [`REPORT.md`](REPORT.md) | Investigation, partial labels, limitation, and AI assistance disclosure |
 | [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) | Script for recording a short demonstration |
-
-## Remaining submission item
-
-A recorded two-minute demo and its share link are not included yet; `DEMO_SCRIPT.md` is the recording outline. The report marks this gap explicitly.
+| [`demo.mp4`](demo.mp4) | Two-minute narrated demo video |
