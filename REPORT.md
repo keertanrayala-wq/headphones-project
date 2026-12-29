@@ -30,7 +30,7 @@ The offline `demo` mode passes its format/call-count check. That mode returns a 
 
 ## Comparison and scores
 
-The original and reserved comparisons have not been run. There are no before-and-after labels or scores; the scoring command requires real Gemini result rows. The reserved questions remain unrun.
+The original comparison is partially complete: Q01–Q08 have baseline and fix replies saved; Q09–Q10 remain pending after a Gemini HTTP 429. Retry the original mode with the same model to resume from the saved rows. The reserved comparison has not been run. Replies have not been labeled and no scores have been calculated; the scoring command requires complete original and reserved result sets.
 
 ## Limitation
 
