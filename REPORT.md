@@ -30,7 +30,7 @@ The offline `demo` mode passes its format/call-count check. That mode returns a 
 
 ## Comparison and scores
 
-The original comparison is partially complete: Q01–Q08 have baseline and fix replies saved; Q09–Q10 remain pending after a Gemini HTTP 429. Retry the original mode with the same model to resume from the saved rows. The reserved comparison has not been run. Replies have not been labeled and no scores have been calculated; the scoring command requires complete original and reserved result sets.
+The original comparison is partially complete: Q01–Q08 have baseline and fix replies saved; Q09–Q10 remain pending after a Gemini HTTP 429. Labels for the saved rows are filled: baseline has 6 correct, 1 unsupported, and 1 wrong; the fix has 7 correct and 1 unsupported. The Q07 conflict error is corrected; Q05's unqualified return claim remains unsupported. These are partial counts, not final scores. Retry original mode with the same model to resume. The reserved comparison has not been run, and no final scores have been calculated; scoring requires complete original and reserved result sets.
 
 ## Limitation
 
