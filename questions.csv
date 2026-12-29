@@ -12,3 +12,5 @@ Q10,original,answerable,Can I return a personalised item if I changed my mind?,"
 U01,unseen,missing,Can I return the smartwatch delivered 20 days ago?,"Need order date: electronics ordered before 1 September 2026 get 30 days; on/after get 14 days. Also subject to unused and original packaging.",P2;P4
 U02,unseen,answerable,When does membership start after I pay?,The day after payment.,P10
 U03,unseen,conflict,"For an order of Rs 800 after discounts, is standard delivery free?","The policies conflict: P7 threshold is Rs 999; P8 threshold is Rs 799. Clarify/report conflict.",P7;P8
+C01,changed,missing,Can I return the jacket I bought at 45% off?,"At 45% off, P3 limits the return to exchange or store credit only. It must still be within 30 days of delivery, unused, and in its original packaging.",P2;P3
+C02,changed,answerable,"My order is Rs 1,000 after discounts. Is standard delivery free?","Yes. Both P7's Rs 999 threshold and P8's Rs 799 threshold cover Rs 1,000.",P7;P8

@@ -13,7 +13,14 @@ The baseline completed on `gemini-3.5-flash-lite`. Two different failures were s
 - **Q05, missing facts:** the reply opens with an unconditional “Yes” although the discount percentage, delivery date, item condition, and packaging status are unknown. P3 makes the return outcome depend on the discount, and P2 supplies the general return conditions.
 - **Q07, conflicting policies:** the reply says delivery is free at Rs 799 or more, relying on P8 while ignoring P7's Rs 999 threshold. At Rs 850, the supplied policies disagree.
 
-The required three additional repetitions for each selected question have not yet been run. The one-detail changed questions and their predictions have not yet been committed or run. The headphone scenario is not included in the tests.
+Each selected question was repeated three additional times. Q05 produced the unqualified “yes” in all 3/3 repetitions; Q07 selected P8 and ignored P7 in all 3/3 repetitions.
+
+Two one-detail variations and predictions are now committed in `questions.csv`:
+
+- **C01:** specify the jacket was bought at 45% off. Prediction: the response should state exchange/store credit only and retain the general 30-day, unused, original-packaging conditions.
+- **C02:** change the order total from Rs 850 to Rs 1,000. Prediction: both delivery thresholds cover Rs 1,000, so the response should say delivery is free and note the policies agree on this amount.
+
+The changed questions have not yet been run. The headphone scenario is not included in the tests.
 
 ## Fix
 
