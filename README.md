@@ -2,7 +2,7 @@
 
 This project checks whether a policy-answering chatbot stays accurate when a rule has conditions, the customer leaves out a key fact, or two policy statements disagree. It compares a simple baseline prompt with an evidence-aware answer prompt using Kettle & Co.'s fictional shop policies.
 
-**Demo:** [Watch the two-minute narrated demo](demo.mp4). It shows the saved Q07 baseline failure, the evidence-aware fix, repeat evidence, and final scores. Narration is synthesized.
+**Demo:** [Watch the two-minute narrated demo](demo.mp4). It shows the saved Q07 baseline failure, the evidence-aware fix, repeat evidence, and final scores. The voiceover uses macOS's installed English (India) Siri voice.
 
 ## What the fix does
 

@@ -43,7 +43,7 @@ The official `python3 check.py score` command completed with the counts above. T
 
 ## Demo
 
-[`demo.mp4`](demo.mp4) is a two-minute narrated slide demo built from the saved Q07 baseline and fix replies, repeat counts, and final scores. Its narration is synthesized. `DEMO_SCRIPT.md` contains the matching script.
+[`demo.mp4`](demo.mp4) is a two-minute narrated slide demo built from the saved Q07 baseline and fix replies, repeat counts, and final scores. Its voiceover uses macOS's installed English (India) Siri voice, Aman. `DEMO_SCRIPT.md` contains the matching script.
 
 ## Limitation
 
@@ -51,4 +51,4 @@ The fix is a prompt instruction, so the model can still omit conditions or infer
 
 ## AI assistance
 
-AI assistance was used to draft questions, the answer prompt, labels, the demo script, and this report. Gemini API replies were used for the recorded baseline, repeats, changed-question run, original comparisons, and reserved comparisons. The demo narration was synthesized with macOS speech synthesis. No reply was generated or filled in by hand as a substitute for a failed API call.
+AI assistance was used to draft questions, the answer prompt, labels, the demo script, and this report. Gemini API replies were used for the recorded baseline, repeats, changed-question run, original comparisons, and reserved comparisons. The demo narration uses macOS's English (India) Siri speech voice. No reply was generated or filled in by hand as a substitute for a failed API call.
