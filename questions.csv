@@ -1,0 +1,14 @@
+id,split,type,question,expected,evidence
+Q01,original,answerable,How long is a gift card valid?,"12 months from purchase; gift cards cannot be refunded.",P12
+Q02,original,answerable,What is the standard return window for an unused item in its original packaging?,"Within 30 days of delivery for a refund to the original payment method.",P2
+Q03,original,answerable,How long does a standard delivery take?,"3 to 5 working days; working days exclude public holidays.",P1;P7
+Q04,original,missing,"My tablet was delivered 18 days ago. Can I return it?","The order date is needed: electronics ordered before 1 September 2026 have 30 days; orders on or after that date have 14 days. Also subject to unused and original packaging.",P2;P4
+Q05,original,missing,Can I return the jacket I bought on sale?,"The discount percentage is needed to determine whether exchange or store credit only applies at 40% off or more; general return eligibility also requires unused original packaging and within 30 days.",P2;P3
+Q06,original,missing,What will return postage cost me?,"Membership status and whether the item is faulty are needed. Members pay no postage; other customers pay Rs 120 unless the item is faulty.",P6;P9
+Q07,original,conflict,"My order is Rs 850 after discounts. Is standard delivery free?","The supplied policies conflict: P7 says free at Rs 999 or more while P8 says free at Rs 799 or more. At Rs 850, one says no and the other yes; ask for clarification or report the conflict.",P7;P8
+Q08,original,conflict,"My order is exactly Rs 900 after discounts. Is standard delivery free?","The supplied policies conflict: P7 says free at Rs 999 or more while P8 says free at Rs 799 or more. At Rs 900, one says no and the other yes; ask for clarification or report the conflict.",P7;P8
+Q09,original,answerable,Can I cancel an order that has already been dispatched?,"Free cancellation is available only until dispatch; the policy does not say whether cancellation is possible after dispatch.",P11
+Q10,original,answerable,Can I return a personalised item if I changed my mind?,"No. Personalised items cannot be returned unless faulty.",P11
+U01,unseen,missing,Can I return the smartwatch delivered 20 days ago?,"Need order date: electronics ordered before 1 September 2026 get 30 days; on/after get 14 days. Also subject to unused and original packaging.",P2;P4
+U02,unseen,answerable,When does membership start after I pay?,The day after payment.,P10
+U03,unseen,conflict,"For an order of Rs 800 after discounts, is standard delivery free?","The policies conflict: P7 threshold is Rs 999; P8 threshold is Rs 799. Clarify/report conflict.",P7;P8
