@@ -20,8 +20,9 @@ The recorded Gemini runs use `gemini-3.5-flash-lite`.
 - The baseline gave an unsupported “yes” for Q05, where the sale discount and general return eligibility were not established. This failure repeated in **3 of 3** extra trials.
 - The baseline chose P8's Rs 799 delivery threshold and ignored conflicting P7 in Q07. This failure repeated in **3 of 3** extra trials.
 - In the **10 original comparisons**, correct labels went from **7/10** for the baseline to **8/10** for the fix. The fix corrected Q07's conflict handling. Q05 and Q09 remain unsupported.
+- In the **3 reserved comparisons**, correct labels went from **1/3** for the baseline to **3/3** for the fix.
 
-The original-set comparison is complete. The three reserved questions have not been run yet, so there is no final unseen-set score. The official scoring command has not been run because its required unseen result set is incomplete. See [`REPORT.md`](REPORT.md) for details and labels.
+The original and reserved comparisons are complete, and `python3 check.py score` has been run. The reserved set is small, and the fix still makes unsupported claims on two original questions. See [`REPORT.md`](REPORT.md) for details and labels.
 
 ## Run it
 
@@ -61,6 +62,6 @@ Before scoring, fill only `baseline_label` and `solution_label` in `results/unse
 | [`REPORT.md`](REPORT.md) | Investigation, partial labels, limitation, and AI assistance disclosure |
 | [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) | Script for recording a short demonstration |
 
-## Remaining submission items
+## Remaining submission item
 
-The reserved test and complete score are pending the Gemini quota becoming available. A recorded two-minute demo and its share link are also not included yet; `DEMO_SCRIPT.md` is the recording outline. The report marks these gaps explicitly.
+A recorded two-minute demo and its share link are not included yet; `DEMO_SCRIPT.md` is the recording outline. The report marks this gap explicitly.

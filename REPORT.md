@@ -26,26 +26,28 @@ Two one-detail variations and predictions were committed before running them:
 
 `main.py` uses one model call with a general evidence checklist. It asks the chatbot to check policy scope and conditions, identify missing facts that could change the answer, report unresolved conflicts with policy IDs, and avoid adding facts absent from the supplied documents. It does not contain special handling for these questions or policy numbers.
 
-## Original comparison
+## Scores
 
 All 10 original baseline and fix replies are now saved. Labels are:
 
 | Set | Reply type | Correct | Unsupported | Refused | Wrong |
 |---|---|---:|---:|---:|---:|
-| Original Q01–Q10 | Baseline | 7 | 2 | 0 | 1 |
-| Original Q01–Q10 | Fix | 8 | 2 | 0 | 0 |
+| Original (10 questions) | Baseline | 7 | 2 | 0 | 1 |
+| Original (10 questions) | Fix | 8 | 2 | 0 | 0 |
+| Reserved (3 questions) | Baseline | 1 | 1 | 0 | 1 |
+| Reserved (3 questions) | Fix | 3 | 0 | 0 | 0 |
 
 The fix corrected Q07's conflict handling. Q05 remains unsupported because the reply still makes an unqualified return claim without the general eligibility conditions. Q09 is unsupported on both sides: each reply concludes that dispatch makes cancellation impossible, while P11 only guarantees free cancellation until dispatch.
 
-The 3 reserved questions have not been run, so there is no unseen-set score. The official `python3 check.py score` command is pending the reserved results and labels.
+The official `python3 check.py score` command completed with the counts above. The fix improved the original set by one correct answer and the reserved set by two correct answers. It still makes unsupported claims on Q05 and Q09 in the original set, so the prompt fix does not catch every missing condition or unsupported inference.
 
 ## Demo
 
-`DEMO_SCRIPT.md` is a two-minute recording script based on the observed Q07 baseline and fix replies. No hosted video link is included yet.
+`DEMO_SCRIPT.md` is a two-minute recording script based on the observed Q07 baseline and fix replies. A recorded video and hosted link are still needed for the video submission requirement.
 
 ## Limitation
 
-The fix is a prompt instruction, so the model can still omit conditions or infer unstated rules; Q05 and Q09 show those limitations in the observed comparison. The reserved questions have not been evaluated.
+The fix is a prompt instruction, so the model can still omit conditions or infer unstated rules; Q05 and Q09 show those limitations in the observed comparison. The reserved set is only three questions, so its perfect fix score is a small sample.
 
 ## AI assistance
 

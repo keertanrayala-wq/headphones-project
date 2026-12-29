@@ -26,4 +26,4 @@ Show Q07 in `results/original.csv`:
 
 **1:40–2:00 — Close with the measured limit**
 
-“Across all 10 original comparisons, correct labels rose from 7 to 8, and wrong labels fell from 1 to 0. Q05 and Q09 remain unsupported. The three reserved questions and final score are still pending. These original-set scores are complete, but the overall benchmark is not.”
+“Across the 10 original comparisons, correct labels rose from 7 to 8, and wrong labels fell from 1 to 0. On the three reserved questions, correct labels rose from 1 to 3. The trade-off is that Q05 and Q09 still receive unsupported answers on the original set. The reserved sample is small, so those results need a cautious read.”
