@@ -20,7 +20,7 @@ Two one-detail variations and predictions are now committed in `questions.csv`:
 - **C01:** specify the jacket was bought at 45% off. Prediction: the response should state exchange/store credit only and retain the general 30-day, unused, original-packaging conditions.
 - **C02:** change the order total from Rs 850 to Rs 1,000. Prediction: both delivery thresholds cover Rs 1,000, so the response should say delivery is free and note the policies agree on this amount.
 
-The changed questions have not yet been run. The headphone scenario is not included in the tests.
+The changed run completed on the same model. C01 named the exchange/store-credit-only restriction but omitted the general return conditions. C02 answered that delivery is free at Rs 1,000, matching the outcome prediction, but cited only P7 rather than noting that P8 agrees at this amount. The headphone scenario is not included in the tests.
 
 ## Fix
 
