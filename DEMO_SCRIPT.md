@@ -26,4 +26,4 @@ Show Q07 in `results/original.csv`:
 
 **1:40–2:00 — Close with the measured limit**
 
-“In the eight original comparisons saved so far, correct labels rose from 6 to 7, and wrong labels fell from 1 to 0. Q05 remains unsupported, and Q09, Q10, and the three reserved questions are still pending because the API hit a 429 limit. These are partial scores, not the completed benchmark.”
+“Across all 10 original comparisons, correct labels rose from 7 to 8, and wrong labels fell from 1 to 0. Q05 and Q09 remain unsupported. The three reserved questions and final score are still pending. These original-set scores are complete, but the overall benchmark is not.”

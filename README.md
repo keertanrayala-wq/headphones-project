@@ -19,9 +19,9 @@ The recorded Gemini runs use `gemini-3.5-flash-lite`.
 
 - The baseline gave an unsupported “yes” for Q05, where the sale discount and general return eligibility were not established. This failure repeated in **3 of 3** extra trials.
 - The baseline chose P8's Rs 799 delivery threshold and ignored conflicting P7 in Q07. This failure repeated in **3 of 3** extra trials.
-- In the **8 completed original comparisons**, correct labels went from **6/8** for the baseline to **7/8** for the fix. The fix corrected Q07's conflict handling. Q05 remains unsupported.
+- In the **10 original comparisons**, correct labels went from **7/10** for the baseline to **8/10** for the fix. The fix corrected Q07's conflict handling. Q05 and Q09 remain unsupported.
 
-These original-set counts are partial. Q09–Q10 and all three reserved questions have not been run; Gemini returned HTTP 429 during the original comparison. The official scoring command has not been run because its required full result sets are incomplete. See [`REPORT.md`](REPORT.md) for details and labels.
+The original-set comparison is complete. The three reserved questions have not been run yet, so there is no final unseen-set score. The official scoring command has not been run because its required unseen result set is incomplete. See [`REPORT.md`](REPORT.md) for details and labels.
 
 ## Run it
 

@@ -26,26 +26,26 @@ Two one-detail variations and predictions were committed before running them:
 
 `main.py` uses one model call with a general evidence checklist. It asks the chatbot to check policy scope and conditions, identify missing facts that could change the answer, report unresolved conflicts with policy IDs, and avoid adding facts absent from the supplied documents. It does not contain special handling for these questions or policy numbers.
 
-## Partial comparison
+## Original comparison
 
-The original set has saved baseline and fix replies for Q01–Q08. Q09–Q10 remain pending after the HTTP 429. Labels below apply only to those eight rows:
+All 10 original baseline and fix replies are now saved. Labels are:
 
 | Set | Reply type | Correct | Unsupported | Refused | Wrong |
 |---|---|---:|---:|---:|---:|
-| Original Q01–Q08 | Baseline | 6 | 1 | 0 | 1 |
-| Original Q01–Q08 | Fix | 7 | 1 | 0 | 0 |
+| Original Q01–Q10 | Baseline | 7 | 2 | 0 | 1 |
+| Original Q01–Q10 | Fix | 8 | 2 | 0 | 0 |
 
-The fix corrected Q07's conflict handling. Q05 remains unsupported because the reply still makes an unqualified return claim without the general eligibility conditions.
+The fix corrected Q07's conflict handling. Q05 remains unsupported because the reply still makes an unqualified return claim without the general eligibility conditions. Q09 is unsupported on both sides: each reply concludes that dispatch makes cancellation impossible, while P11 only guarantees free cancellation until dispatch.
 
-The 3 reserved questions have not been run, so there is no unseen-set score. The official `python3 check.py score` command was not run because it requires all 10 original and 3 unseen result rows.
+The 3 reserved questions have not been run, so there is no unseen-set score. The official `python3 check.py score` command is pending the reserved results and labels.
 
 ## Demo
 
-`DEMO_SCRIPT.md` is a two-minute recording script based on the observed Q07 baseline and fix replies. No hosted video link is included in this local-only hand-in.
+`DEMO_SCRIPT.md` is a two-minute recording script based on the observed Q07 baseline and fix replies. No hosted video link is included yet.
 
 ## Limitation
 
-The fix is a prompt instruction, so the model can still omit conditions; Q05 shows that limitation in the observed comparison. The remaining original and reserved questions have not been evaluated.
+The fix is a prompt instruction, so the model can still omit conditions or infer unstated rules; Q05 and Q09 show those limitations in the observed comparison. The reserved questions have not been evaluated.
 
 ## AI assistance
 
