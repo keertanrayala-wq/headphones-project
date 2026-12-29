@@ -1,41 +1,52 @@
-# Says who? — current status
+# Says who? — partial evaluation
+
+This report records the work completed with the current Gemini results. The API returned HTTP 429 during the original comparison after Q08, so Q09–Q10 and the reserved set are not evaluated. No missing replies or scores are invented.
 
 ## Test questions
 
-`questions.csv` contains 10 original questions and 3 reserved questions. The originals include directly answerable cases, cases where a relevant fact is missing, and two delivery-threshold conflicts. The reserved set has one case of each type and has not been run. The supplied headphone scenario is not in the CSV.
-
-Expected responses and policy IDs were recorded before any completed baseline run. The initial question sets are in the Git history.
+`questions.csv` contains 10 original questions, 3 reserved questions, and 2 changed-detail questions. Expected responses and policy IDs were recorded before running each set. The headphone scenario is not in the tests. The reserved questions remain unchanged and unrun.
 
 ## Baseline investigation
 
-The baseline completed on `gemini-3.5-flash-lite`. Two different failures were selected:
+Runs used `gemini-3.5-flash-lite`.
 
-- **Q05, missing facts:** the reply opens with an unconditional “Yes” although the discount percentage, delivery date, item condition, and packaging status are unknown. P3 makes the return outcome depend on the discount, and P2 supplies the general return conditions.
-- **Q07, conflicting policies:** the reply says delivery is free at Rs 799 or more, relying on P8 while ignoring P7's Rs 999 threshold. At Rs 850, the supplied policies disagree.
+Two distinct failures were found:
 
-Each selected question was repeated three additional times. Q05 produced the unqualified “yes” in all 3/3 repetitions; Q07 selected P8 and ignored P7 in all 3/3 repetitions.
+- **Q05, missing facts:** the baseline starts with an unqualified “Yes” although the discount percentage, delivery date, item condition, and packaging status are not given. P3 makes the outcome depend on discount; P2 gives the general return conditions.
+- **Q07, conflicting policies:** the baseline says delivery is free at Rs 799 or more, following P8 and ignoring P7's Rs 999 threshold. At Rs 850 the policies disagree.
 
-Two one-detail variations and predictions are now committed in `questions.csv`:
+Each failure was repeated three additional times. Q05 gave the unqualified “yes” in **3/3** repetitions. Q07 selected P8 and ignored P7 in **3/3** repetitions.
 
-- **C01:** specify the jacket was bought at 45% off. Prediction: the response should state exchange/store credit only and retain the general 30-day, unused, original-packaging conditions.
-- **C02:** change the order total from Rs 850 to Rs 1,000. Prediction: both delivery thresholds cover Rs 1,000, so the response should say delivery is free and note the policies agree on this amount.
+Two one-detail variations and predictions were committed before running them:
 
-The changed run completed on the same model. C01 named the exchange/store-credit-only restriction but omitted the general return conditions. C02 answered that delivery is free at Rs 1,000, matching the outcome prediction, but cited only P7 rather than noting that P8 agrees at this amount. The headphone scenario is not included in the tests.
+- **C01:** specify that the jacket was bought at 45% off. Prediction: identify exchange/store credit only and retain the general 30-day, unused, original-packaging conditions. The baseline named the exchange/store-credit restriction, but still omitted the general conditions.
+- **C02:** change the order amount from Rs 850 to Rs 1,000. Prediction: say delivery is free because both thresholds cover Rs 1,000. The baseline correctly said delivery was free, citing P7 but not noting P8 agrees at that amount.
 
 ## Fix
 
-`main.py` uses one model call with a general evidence checklist. It tells the chatbot to check policy scope and conditions, request facts that could change the answer, report unresolved conflicts with policy IDs, and avoid adding facts absent from the documents. It does not refer to a specific question or policy number.
+`main.py` uses one model call with a general evidence checklist. It asks the chatbot to check policy scope and conditions, identify missing facts that could change the answer, report unresolved conflicts with policy IDs, and avoid adding facts absent from the supplied documents. It does not contain special handling for these questions or policy numbers.
 
-The offline `demo` mode passes its format/call-count check. That mode returns a mock reply and does not assess answer quality.
+## Partial comparison
 
-## Comparison and scores
+The original set has saved baseline and fix replies for Q01–Q08. Q09–Q10 remain pending after the HTTP 429. Labels below apply only to those eight rows:
 
-The original comparison is partially complete: Q01–Q08 have baseline and fix replies saved; Q09–Q10 remain pending after a Gemini HTTP 429. Labels for the saved rows are filled: baseline has 6 correct, 1 unsupported, and 1 wrong; the fix has 7 correct and 1 unsupported. The Q07 conflict error is corrected; Q05's unqualified return claim remains unsupported. These are partial counts, not final scores. Retry original mode with the same model to resume. The reserved comparison has not been run, and no final scores have been calculated; scoring requires complete original and reserved result sets.
+| Set | Reply type | Correct | Unsupported | Refused | Wrong |
+|---|---|---:|---:|---:|---:|
+| Original Q01–Q08 | Baseline | 6 | 1 | 0 | 1 |
+| Original Q01–Q08 | Fix | 7 | 1 | 0 | 0 |
+
+The fix corrected Q07's conflict handling. Q05 remains unsupported because the reply still makes an unqualified return claim without the general eligibility conditions.
+
+The 3 reserved questions have not been run, so there is no unseen-set score. The official `python3 check.py score` command was not run because it requires all 10 original and 3 unseen result rows.
+
+## Demo
+
+`DEMO_SCRIPT.md` is a two-minute recording script based on the observed Q07 baseline and fix replies. No hosted video link is included in this local-only hand-in.
 
 ## Limitation
 
-The fix is a prompt instruction, so a model may still overlook a condition or conflict. Its effect has not been measured on this dataset.
+The fix is a prompt instruction, so the model can still omit conditions; Q05 shows that limitation in the observed comparison. The remaining original and reserved questions have not been evaluated.
 
 ## AI assistance
 
-AI assistance was used to draft the original and reserved questions, the answer prompt, and this report. No Gemini API calls completed for this project.
+AI assistance was used to draft questions, the answer prompt, labels, and this report. Gemini API replies were used for the recorded baseline, repeats, changed-question run, and the eight saved original comparisons. No reply was generated or filled in by hand as a substitute for a failed API call.
